@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Интересные факты и научные опыты</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Плавная прокрутка к разделам */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-main: #f5f7fb;
+            --bg-card: #ffffff;
+            --bg-accent: #3b82f6;
+            --bg-accent-dark: #1d4ed8;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-soft: #e5e7eb;
+            --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+            --radius-card: 14px;
+            --transition-fast: 0.2s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            background: radial-gradient(circle at top left, #dbeafe 0, #f5f7fb 45%, #e5e7eb 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Шапка больше не sticky */
+        header {
+            background: linear-gradient(120deg, rgba(37, 99, 235, 0.95), rgba(129, 140, 248, 0.95));
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+        }
+
+        header .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #facc15, #f97316);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.3);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            font-size: 14px;
+        }
+
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 999px;
+            transition: background var(--transition-fast), color var(--transition-fast),
+                        transform var(--transition-fast);
+        }
+
+        nav a:hover {
+            background: rgba(15, 23, 42, 0.25);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .hero {
+            padding: 32px 0 26px;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 26px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 36px);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #e0f2fe;
+            max-width: 520px;
+            margin-bottom: 12px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.35);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 8px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background var(--transition-fast), color var(--transition-fast),
+                        transform var(--transition-fast), box-shadow var(--transition-fast),
+                        border-color var(--transition-fast);
+        }
+
+        .btn-primary {
+            background: #facc15;
+            color: #111827;
+            box-shadow: 0 10px 20px rgba(30, 64, 175, 0.45);
+        }
+
+        .btn-primary:hover {
+            background: #eab308;
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(30, 64, 175, 0.55);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #e5e7eb;
+            border-color: rgba(226, 232, 240, 0.6);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(15, 23, 42, 0.28);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+            font-size: 12px;
+            color: #cbd5f5;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 17px;
+            margin-bottom: 2px;
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 180px;
+        }
+
+        .planet {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: radial-gradient(circle at top left, #22d3ee 0, #2563eb 40%, #1e40af 80%);
+            box-shadow: 0 16px 40px rgba(15, 23, 42, 0.5);
+            overflow: hidden;
+        }
+
+        .planet::before,
+        .planet::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            filter: blur(12px);
+        }
+
+        .planet::before {
+            width: 220px;
+            height: 220px;
+            top: -80px;
+            right: -60px;
+        }
+
+        .planet::after {
+            width: 160px;
+            height: 160px;
+            bottom: -40px;
+            left: -50px;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border-radius: 999px;
+            border: 1px dashed rgba(191, 219, 254, 0.8);
+            inset: 10%;
+        }
+
+        .orbit:nth-child(3) {
+            inset: 18%;
+            width: 64%;
+            height: 64%;
+            opacity: 0.7;
+        }
+
+        .orbit:nth-child(4) {
+            inset: 26%;
+            width: 48%;
+            height: 48%;
+            opacity: 0.5;
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fbbf24;
+            border-radius: 999px;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
+        }
+
+        .hero-card {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.78);
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #e5e7eb;
+        }
+
+        .hero-card h3 {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .hero-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .hero-chip {
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.28);
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            font-size: 10px;
+        }
+
+        .hero-card-badge {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(22, 163, 74, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.6);
+            font-size: 10px;
+            text-align: center;
+        }
+
+        main {
+            padding: 32px 0 48px;
+        }
+
+        section {
+            padding: 32px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 8px;
+            font-size: 11px;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.10);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: #4b5563;
+        }
+
+        .fact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.1fr);
+            gap: 20px;
+        }
+
+        .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 16px 16px 14px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+                        border-color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+            border-color: rgba(59, 130, 246, 0.55);
+            background: #f9fafb;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .badge {
+            padding: 3px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 500;
+            background: rgba(59, 130, 246, 0.12);
+            color: #1d4ed8;
+            border: 1px solid rgba(129, 140, 248, 0.75);
+        }
+
+        .badge-soft {
+            background: rgba(132, 204, 22, 0.10);
+            color: #4d7c0f;
+            border-color: rgba(101, 163, 13, 0.7);
+        }
+
+        .badge-warn {
+            background: rgba(251, 191, 36, 0.12);
+            color: #92400e;
+            border-color: rgba(234, 179, 8, 0.7);
+        }
+
+        .card-body {
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .card-body ul {
+            list-style: disc;
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .card-meta {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .side-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .side-panel .card {
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+        }
+
+        .side-panel .card-title {
+            font-size: 14px;
+        }
+
+        .list-compact {
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .list-compact li {
+            margin-bottom: 6px;
+        }
+
+        .list-compact strong {
+            color: #111827;
+        }
+
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .exp-card {
+            position: relative;
+        }
+
+        .exp-level {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .exp-steps {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #374151;
+        }
+
+        .exp-steps ol {
+            padding-left: 18px;
+        }
+
+        .exp-steps li {
+            margin-bottom: 4px;
+        }
+
+        .exp-warning {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #b45309;
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .exp-warning span {
+            font-weight: 700;
+        }
+
+        .exp-tags {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-size: 11px;
+        }
+
+        .exp-tag {
+            padding: 2px 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            color: #4b5563;
+            background: rgba(243, 244, 246, 0.9);
+        }
+
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+            gap: 18px;
+        }
+
+        .quiz-card h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .quiz-question {
+            margin-top: 8px;
+            padding: 8px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+        }
+
+        .quiz-question p {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .quiz-result {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #1f2937;
+        }
+
+        .btn-small {
+            font-size: 12px;
+            padding: 5px 10px;
+            margin-top: 6px;
+        }
+
+        .note-card textarea {
+            width: 100%;
+            min-height: 110px;
+            margin-top: 6px;
+            padding: 8px;
+            border-radius: 8px;
+            resize: vertical;
+            border: 1px solid #d1d5db;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .note-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .timeline {
+            border-left: 2px solid #e5e7eb;
+            padding-left: 14px;
+        }
+
+        .timeline-item {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 4px;
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(191, 219, 254, 0.8);
+        }
+
+        .timeline-title {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .timeline-desc {
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        footer {
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+            padding: 16px 0;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #4b5563;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .fact-layout,
+            .quiz-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            header .top-bar {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding-bottom: 20px;
+            }
+
+            section {
+                padding: 24px 0;
+            }
+
+            .card {
+                padding: 14px 13px;
+            }
+
+            .hero-card {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="top-bar">
+            <div class="logo">
+                <div class="logo-icon">N</div>
+                <div class="logo-text">НОЧЬ НАУКИ</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#facts">Факты</a></li>
+                    <li><a href="#experiments">Опыты</a></li>
+                    <li><a href="#quiz">Викторина</a></li>
+                    <li><a href="#plan">План изучения</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <section class="hero">
+            <div class="hero-inner">
+                <div>
+                    <div class="hero-badge">
+                        <span>НАУКА ДЛЯ ВСЕХ</span>
+                        <span>•</span>
+                        <span>Факты • Опыты • Игры</span>
+                    </div>
+                    <h1>Интересные научные факты и безопасные опыты дома</h1>
+                    <p>
+                        Узнай, как устроен мир: от далёких галактик до молекул воды.
+                        Простой язык, наглядные опыты и десятки готовых идей для занятий.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#facts" class="btn btn-primary">Перейти к фактам</a>
+                        <a href="#experiments" class="btn btn-ghost">Посмотреть опыты</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>30+</strong>
+                            удивительных фактов о науке
+                        </div>
+                        <div class="hero-stat">
+                            <strong>6+</strong>
+                            безопасных опытов для дома
+                        </div>
+                        <div class="hero-stat">
+                            <strong>5</strong>
+                            разделов: космос, человек, природа...
+                        </div>
+                        <div class="hero-stat">
+                            <strong>∞</strong>
+                            поводов удивляться миру
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="planet">
+                        <div class="orbit">
+                            <div class="orbit-dot"></div>
+                        </div>
+                        <div class="orbit">
+                            <div class="orbit-dot"></div>
+                        </div>
+                        <div class="orbit">
+                            <div class="orbit-dot"></div>
+                        </div>
+                        <div class="hero-card">
+                            <div>
+                                <h3>Наука вокруг нас</h3>
+                                <div class="hero-chip-row">
+                                    <span class="hero-chip">Космос</span>
+                                    <span class="hero-chip">Физика</span>
+                                    <span class="hero-chip">Биология</span>
+                                    <span class="hero-chip">Химия</span>
+                                </div>
+                            </div>
+                            <div class="hero-card-badge">
+                                Каждый день — новый факт
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</header>
+
+<main>
+    <!-- ФАКТЫ -->
+    <section id="facts">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Интересные научные факты</h2>
+                <p class="section-subtitle">
+                    Подборка удивительных фактов из разных областей науки. Каждый можно использовать
+                    как тему для беседы или маленького исследования.
+                </p>
+                <div class="pill-row">
+                    <span class="pill">Космос</span>
+                    <span class="pill">Человек</span>
+                    <span class="pill">Природа</span>
+                    <span class="pill">Технологии</span>
+                    <span class="pill">Физика и математика</span>
+                </div>
+            </div>
+
+            <div class="fact-layout">
+                <div>
+                    <div class="fact-grid">
+                        <!-- Космос -->
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">1. В космосе нет привычного звука</div>
+                                <span class="badge">Космос</span>
+                            </div>
+                            <div class="card-body">
+                                В открытом космосе почти нет воздуха, поэтому звуковые волны не могут
+                                распространяться так, как на Земле. Космонавты общаются по радио,
+                                а не «на слух».
+                            </div>
+                            <div class="card-meta">
+                                <span>Идея для обсуждения: как слышит звук космонавт внутри корабля?</span>
+                                <span>Уровень: 10+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">2. День на Венере дольше, чем год</div>
+                                <span class="badge">Космос</span>
+                            </div>
+                            <div class="card-body">
+                                Венера вращается вокруг своей оси настолько медленно, что один её
+                                «день» (полный оборот вокруг оси) длиннее, чем её «год» (оборот вокруг Солнца).
+                            </div>
+                            <div class="card-meta">
+                                <span>Сравни: день ≈ 243 земных суток, год ≈ 225 суток.</span>
+                                <span>Уровень: 11+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">3. В космосе астронавты становятся выше</div>
+                                <span class="badge">Космос</span>
+                            </div>
+                            <div class="card-body">
+                                В невесомости позвоночник немного «растягивается», поэтому рост
+                                космонавта может увеличиваться на 2–3 сантиметра. После возвращения
+                                на Землю всё становится как прежде.
+                            </div>
+                            <div class="card-meta">
+                                <span>Факт о гравитации и человеческом теле.</span>
+                                <span>Уровень: 9+ лет</span>
+                            </div>
+                        </article>
+
+                        <!-- Человек -->
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">4. У человека есть «вторая» кожа внутри</div>
+                                <span class="badge badge-soft">Человек</span>
+                            </div>
+                            <div class="card-body">
+                                Внутреннюю поверхность кишечника выстилают особые клетки,
+                                которые обновляются примерно каждые 3–4 дня. Это одна из самых быстро
+                                обновляющихся тканей в организме.
+                            </div>
+                            <div class="card-meta">
+                                <span>Можно обсудить: почему важна здоровая пища?</span>
+                                <span>Уровень: 10+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">5. Мозг не чувствует боли</div>
+                                <span class="badge badge-soft">Человек</span>
+                            </div>
+                            <div class="card-body">
+                                В самом мозге нет болевых рецепторов. Поэтому во время
+                                некоторых операций на мозге пациенты находятся в сознании —
+                                им обезболивают только кожу и кости черепа.
+                            </div>
+                            <div class="card-meta">
+                                <span>Важно: это не значит, что голова не может болеть.</span>
+                                <span>Уровень: 12+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">6. Сердце за жизнь бьётся миллиарды раз</div>
+                                <span class="badge badge-soft">Человек</span>
+                            </div>
+                            <div class="card-body">
+                                В среднем сердце человека делает около 60–80 ударов в минуту.
+                                За один день это больше 100 000 ударов, а за всю жизнь — миллиарды.
+                            </div>
+                            <div class="card-meta">
+                                <span>Идея: посчитать удары за минуту и оценить за год.</span>
+                                <span>Уровень: 8+ лет</span>
+                            </div>
+                        </article>
+
+                        <!-- Природа -->
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">7. Есть «бессмертная» медуза</div>
+                                <span class="badge">Природа</span>
+                            </div>
+                            <div class="card-body">
+                                Медуза Turritopsis dohrnii при определённых условиях может
+                                «возвращаться» из взрослого состояния к ювенильному (молодому),
+                                словно перезапуская свою жизнь.
+                            </div>
+                            <div class="card-meta">
+                                <span>Пример необычной адаптации в природе.</span>
+                                <span>Уровень: 13+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">8. Деревья общаются через «грибной интернет»</div>
+                                <span class="badge">Природа</span>
+                            </div>
+                            <div class="card-body">
+                                Многие деревья и растения связаны с грибами, образуя
+                                под землёй единую сеть. Через неё они могут обмениваться
+                                веществами и даже «предупреждать» друг друга об опасности.
+                            </div>
+                            <div class="card-meta">
+                                <span>Ключевое слово: микориза.</span>
+                                <span>Уровень: 12+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">9. Некоторые лягушки могут замерзать и оттаивать</div>
+                                <span class="badge">Природа</span>
+                            </div>
+                            <div class="card-body">
+                                У некоторых северных видов лягушек тело может почти полностью
+                                замерзать зимой. Весной они «оттаивают» и продолжают жить —
+                                их кровь содержит вещества, которые защищают клетки от разрушения.
+                            </div>
+                            <div class="card-meta">
+                                <span>Пример естественного «антифриза».</span>
+                                <span>Уровень: 11+ лет</span>
+                            </div>
+                        </article>
+
+                        <!-- Технологии -->
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">10. Телефон мощнее старых суперкомпьютеров</div>
+                                <span class="badge">Технологии</span>
+                            </div>
+                            <div class="card-body">
+                                Современный смартфон по производительности
+                                превосходит компьютеры, которыми пользовались в космических
+                                программах в XX веке. Но главное — не только мощность, а то,
+                                как мы её используем.
+                            </div>
+                            <div class="card-meta">
+                                <span>Идея: сравнить объём памяти телефонов разных поколений.</span>
+                                <span>Уровень: 9+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">11. Интернет — это не «облако», а тысячи серверов</div>
+                                <span class="badge">Технологии</span>
+                            </div>
+                            <div class="card-body">
+                                Когда мы говорим, что что‑то «в облаке», это значит, что
+                                данные физически хранятся на множестве компьютеров (серверов)
+                                по всему миру, соединённых между собой сетью.
+                            </div>
+                            <div class="card-meta">
+                                <span>Можно обсудить: где находятся серверы любимых сайтов?</span>
+                                <span>Уровень: 10+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">12. 3D-принтер может печатать дом</div>
+                                <span class="badge">Технологии</span>
+                            </div>
+                            <div class="card-body">
+                                Существуют строительные 3D‑принтеры, которые «выдавливают»
+                                специальный бетон послойно, создавая стены прямо на площадке,
+                                как принтер рисует картинку строка за строкой.
+                            </div>
+                            <div class="card-meta">
+                                <span>Связь технологий и архитектуры.</span>
+                                <span>Уровень: 12+ лет</span>
+                            </div>
+                        </article>
+
+                        <!-- Физика и математика -->
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">13. Вода может кипеть и замерзать почти одновременно</div>
+                                <span class="badge badge-warn">Физика</span>
+                            </div>
+                            <div class="card-body">
+                                При очень низком давлении (в вакууме) вода может
+                                одновременно испаряться и замерзать. Это необычное состояние
+                                называется тройной точкой вещества.
+                            </div>
+                            <div class="card-meta">
+                                <span>Эксперимент в реальности делают только в лабораториях.</span>
+                                <span>Уровень: 14+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">14. Бесконечностей бывает много и они разные</div>
+                                <span class="badge badge-warn">Математика</span>
+                            </div>
+                            <div class="card-body">
+                                Математики доказали, что существуют множества с
+                                «большей» и «меньшей» бесконечностью. Например, множество
+                                вещественных чисел «бесконечнее», чем множество натуральных.
+                            </div>
+                            <div class="card-meta">
+                                <span>Ключевая идея: сравнение мощностей множеств.</span>
+                                <span>Уровень: 15+ лет</span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title">15. Радуга — это не дуга, а круг</div>
+                                <span class="badge badge-warn">Физика</span>
+                            </div>
+                            <div class="card-body">
+                                Радуга на самом деле представляет собой почти полный круг.
+                                С земли мы видим только его часть. С самолёта иногда можно
+                                наблюдать радужное кольцо.
+                            </div>
+                            <div class="card-meta">
+                                <span>Идея: поиск фотографий «круглой радуги».</span>
+                                <span>Уровень: 10+ лет</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Боковая панель -->
+                <aside class="side-panel">
+                    <article class="card">
+                        <div class="card-header">
+                            <div class="card-title">Как использовать эти факты</div>
+                            <span class="badge badge-soft">Совет</span>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-compact">
+                                <li><strong>Начни с интереса.</strong> Выбери раздел, который больше всего
+                                    нравится: космос, природа или технологии.</li>
+                                <li><strong>Обсуди.</strong> После каждого факта попробуйте придумать
+                                    вместе вопрос: «Почему это так?» или «Как это проверить?».</li>
+                                <li><strong>Сделай мини-проект.</strong> Нарисуй постер, сделай презентацию,
+                                    сними короткое видео с объяснением понравившегося факта.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <div class="card-title">Мини-подборка «Зачем знать науку?»</div>
+                        </div>
+                        <div class="card-body">
+                            <ol class="list-compact">
+                                <li><strong>Понимать новости.</strong> От погоды до космических миссий.</li>
+                                <li><strong>Развивать критическое мышление.</strong> Уметь отличать факты
+                                    от вымысла.</li>
+                                <li><strong>Находить решения.</strong> Наука — это поиск ответов с помощью
+                                    экспериментов и наблюдений.</li>
+                                <li><strong>Придумывать будущее.</strong> Новые технологии рождаются
+                                    из идей и любопытства.</li>
+                            </ol>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <div class="card-title">Мини‑челлендж</div>
+                            <span class="badge">Практика</span>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-compact">
+                                <li>Выбери любой факт из списка.</li>
+                                <li>Найди <em>ещё один</em> источник, который его подтверждает
+                                    (книга, научный сайт, видео известного научпоп‑канала).</li>
+                                <li>Сделай короткий конспект в блокноте или в разделе заметок ниже.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОПЫТЫ -->
+    <section id="experiments">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Безопасные научные опыты дома</h2>
+                <p class="section-subtitle">
+                    Примеры опытов, которые можно сделать дома с простыми материалами.
+                    Обязательно соблюдай технику безопасности и проводи опыты вместе со взрослыми.
+                </p>
+                <div class="pill-row">
+                    <span class="pill">Только безопасные материалы</span>
+                    <span class="pill">Пошаговое описание</span>
+                    <span class="pill">Под присмотром взрослых</span>
+                </div>
+            </div>
+
+            <div class="exp-grid">
+                <!-- Опыт 1 -->
+                <article class="card exp-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">1. Радужное молоко</div>
+                            <div class="exp-level">Уровень: легко • 7+ лет</div>
+                        </div>
+                        <span class="badge badge-soft">Физика / Химия</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Наблюдаем поверхностное натяжение и действие моющего средства.</strong></p>
+                        <div class="exp-steps">
+                            <p><strong>Тебе понадобится:</strong></p>
+                            <ol>
+                                <li>Неглубокая тарелка или блюдце.</li>
+                                <li>Молоко (любое, лучше не совсем обезжиренное).</li>
+                                <li>Пищевой краситель нескольких цветов.</li>
+                                <li>Жидкое мыло или средство для мытья посуды.</li>
+                                <li>Ватные палочки.</li>
+                            </ol>
+                            <p><strong>Ход опыта:</strong></p>
+                            <ol>
+                                <li>Налей молоко в тарелку тонким слоем.</li>
+                                <li>Добавь по одной капле пищевого красителя разных цветов в разные места.</li>
+                                <li>Обмакни кончик ватной палочки в жидкое мыло.</li>
+                                <li>Аккуратно коснись палочкой поверхности молока рядом с каплями красителя.</li>
+                                <li>Наблюдай, как краска «взрывается» и образует красивые узоры.</li>
+                            </ol>
+                        </div>
+                        <div class="exp-warning">
+                            <span>Важно:</span> этот опыт выполняется только с пищевыми красителями.
+                            Молоко после опыта пить нельзя.
+                        </div>
+                        <div class="exp-tags">
+                            <span class="exp-tag">поверхностное натяжение</span>
+                            <span class="exp-tag">движение жидкостей</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Опыт 2 -->
+                <article class="card exp-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">2. Вулкан из соды и уксуса</div>
+                            <div class="exp-level">Уровень: легко • 7+ лет</div>
+                        </div>
+                        <span class="badge">Химия</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Имитация извержения вулкана с помощью реакции.</strong></p>
+                        <div class="exp-steps">
+                            <p><strong>Тебе понадобится:</strong></p>
+                            <ol>
+                                <li>Пищевая сода (гидрокарбонат натрия).</li>
+                                <li>Столовый уксус (обычный кухонный, разбавленный).</li>
+                                <li>Небольшая бутылочка или стакан.</li>
+                                <li>Поднос или раковина (чтобы не пролить на стол).</li>
+                                <li>Пищевой краситель (по желанию).</li>
+                            </ol>
+                            <p><strong>Ход опыта:</strong></p>
+                            <ol>
+                                <li>Поставь бутылочку на поднос.</li>
+                                <li>Насыпь в неё 2–3 чайные ложки соды.</li>
+                                <li>При желании добавь немного красителя внутрь.</li>
+                                <li>Аккуратно залей в бутылочку уксус и отойди на шаг.</li>
+                                <li>Наблюдай «извержение» — вспенившуюся смесь.</li>
+                            </ol>
+                        </div>
+                        <div class="exp-warning">
+                            <span>Важно:</span> не накрывай плотной крышкой и не направляй «вулкан»
+                            на людей. После опыта вымой руки и поверхность.
+                        </div>
+                        <div class="exp-tags">
+                            <span class="exp-tag">выделение газа</span>
+                            <span class="exp-tag">кислота и основание</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Опыт 3 -->
+                <article class="card exp-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">3. Невидимые чернила</div>
+                            <div class="exp-level">Уровень: легко • 8+ лет</div>
+                        </div>
+                        <span class="badge badge-warn">Химия / Безопасность</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Пишем секретное послание, которое появляется при нагревании.</strong></p>
+                        <div class="exp-steps">
+                            <p><strong>Тебе понадобится:</strong></p>
+                            <ol>
+                                <li>Лимонный сок или слегка разбавленный водой.</li>
+                                <li>Чистый лист белой бумаги.</li>
+                                <li>Кисточка или ватная палочка.</li>
+                                <li>Настольная лампа с тёплой лампой накаливания / фен.</li>
+                                <li>Помощь взрослого при нагревании.</li>
+                            </ol>
+                            <p><strong>Ход опыта:</strong></p>
+                            <ol>
+                                <li>Обмакни кисточку в лимонный сок и напиши на листе послание.</li>
+                                <li>Дай бумаге полностью высохнуть — надпись станет невидимой.</li>
+                                <li>Попроси взрослого осторожно нагреть лист:
+                                    подержать на расстоянии от лампы или прогреть феном.</li>
+                                <li>Наблюдай, как буквы постепенно темнеют и становятся видны.</li>
+                            </ol>
+                        </div>
+                        <div class="exp-warning">
+                            <span>Важно:</span> не используй открытый огонь. Нагревание выполняет
+                            только взрослый, следя, чтобы бумага не обугливалась.
+                        </div>
+                        <div class="exp-tags">
+                            <span class="exp-tag">окисление</span>
+                            <span class="exp-tag">тайные послания</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Опыт 4 -->
+                <article class="card exp-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">4. Электрический шарик</div>
+                            <div class="exp-level">Уровень: очень легко • 6+ лет</div>
+                        </div>
+                        <span class="badge badge-soft">Физика</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Знакомство со статическим электричеством.</strong></p>
+                        <div class="exp-steps">
+                            <p><strong>Тебе понадобится:</strong></p>
+                            <ol>
+                                <li>Воздушный шарик.</li>
+                                <li>Чистые сухие волосы или шерстяная одежда.</li>
+                                <li>Кусочки бумажек.</li>
+                            </ol>
+                            <p><strong>Ход опыта:</strong></p>
+                            <ol>
+                                <li>Надуйте шарик и завяжите его.</li>
+                                <li>Потрите шарик о волосы или шерстяной свитер 10–15 секунд.</li>
+                                <li>Поднесите шарик к маленьким кусочкам бумаги — они начнут
+                                    притягиваться и «прыгать» к нему.</li>
+                                <li>Поднесите шарик к волосам — они начнут «подниматься».</li>
+                            </ol>
+                        </div>
+                        <div class="exp-warning">
+                            <span>Важно:</span> не труси шариком около чувствительной электроники,
+                            не используй, если есть риск разрядов рядом с горючими веществами.
+                        </div>
+                        <div class="exp-tags">
+                            <span class="exp-tag">статическое электричество</span>
+                            <span class="exp-tag">заряды</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Опыт 5 -->
+                <article class="card exp-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">5. Домашняя «лавовая лампа»</div>
+                            <div class="exp-level">Уровень: легко • 8+ лет</div>
+                        </div>
+                        <span class="badge">Физика / Химия</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Наблюдаем движение пузырьков в смеси воды и масла.</strong></p>
+                        <div class="exp-steps">
+                            <p><strong>Тебе понадобится:</strong></p>
+                            <ol>
+                                <li>Прозрачная бутылка или высокая банка.</li>
+                                <li>Вода.</li>
+                                <li>Растительное масло.</li>
+                                <li>Пищевой краситель.</li>
+                                <li>Таблетка шипучего витамина или аптечной шипучей таблетки (по согласованию со взрослыми).</li>
+                            </ol>
+                            <p><strong>Ход опыта:</strong></p>
+                            <ol>
+                                <li>Заполни бутылку наполовину водой.</li>
+                                <li>Добавь несколько капель пищевого красителя и размешай.</li>
+                                <li>Аккуратно долей растительное масло почти до верха.</li>
+                                <li>Подожди, пока вода и масло чётко разделятся.</li>
+                                <li>Кинь внутрь кусочек шипучей таблетки и наблюдай, как
+                                    цветные пузырьки поднимаются и опускаются.</li>
+                            </ol>
+                        </div>
+                        <div class="exp-warning">
+                            <span>Важно:</span> не закрывай бутылку плотно во время активного шипения.
+                            Смесь не предназначена для питья.
+                        </div>
+                        <div class="exp-tags">
+                            <span class="exp-tag">плотность</span>
+                            <span class="exp-tag">несмешивающиеся жидкости</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Опыт 6 -->
+                <article class="card exp-card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">6. Магнитный лабиринт</div>
+                            <div class="exp-level">Уровень: легко • 7+ лет</div>
+                        </div>
+                        <span class="badge badge-soft">Физика</span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Изучаем магнитное поле с помощью простой игры.</strong></p>
+                        <div class="exp-steps">
+                            <p><strong>Тебе понадобится:</strong></p>
+                            <ol>
+                                <li>Лист картона или плотной бумаги.</li>
+                                <li>Фломастеры или маркеры.</li>
+                                <li>Небольшой магнит.</li>
+                                <li>Скрепка или маленькая металлическая фигурка.</li>
+                            </ol>
+                            <p><strong>Ход опыта:</strong></p>
+                            <ol>
+                                <li>Нарисуй на картоне лабиринт с началом и концом.</li>
+                                <li>Положи картон на стол, а на его верхнюю сторону — скрепку
+                                    в начале лабиринта.</li>
+                                <li>Поднеси магнит снизу к картону и двигай его, заставляя
+                                    скрепку проходить путь по лабиринту.</li>
+                            </ol>
+                        </div>
+                        <div class="exp-warning">
+                            <span>Важно:</span> не подноси магнит близко к банковским картам,
+                            жёстким дискам и другим устройствам, которые могут повредиться.
+                        </div>
+                        <div class="exp-tags">
+                            <span class="exp-tag">магнитное поле</span>
+                            <span class="exp-tag">игровая механика</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВИКТОРИНА И ЗАМЕТКИ -->
+    <section id="quiz">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Проверь себя и делай заметки</h2>
+                <p class="section-subtitle">
+                    Небольшая викторина по фактам с этой страницы и место для собственных идей.
+                    Можно проходить тест несколько раз и записывать новые вопросы.
+                </p>
+            </div>
+
+            <div class="quiz-layout">
+                <!-- Викторина -->
+                <article class="card quiz-card">
+                    <div class="card-header">
+                        <div class="card-title">Мини‑викторина по науке</div>
+                        <span class="badge">3 вопроса</span>
+                    </div>
+                    <div class="card-body">
+                        <form id="science-quiz">
+                            <div class="quiz-question">
+                                <p><strong>1. Почему в открытом космосе звук почти не распространяется?</strong></p>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="a">
+                                    Потому что там слишком холодно.
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="b">
+                                    Потому что там нет (почти нет) воздуха, который переносит звук.
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q1" value="c">
+                                    Потому что Солнце слишком громко «шумит».
+                                </label>
+                            </div>
+
+                            <div class="quiz-question">
+                                <p><strong>2. Почему кусочки бумаги притягиваются к натиранному шарику?</strong></p>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="a">
+                                        Из-за статического электричества и электрических зарядов.
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="b">
+                                        Потому что шарик становится магнитом.
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q2" value="c">
+                                        Потому что воздух вокруг шарика становится липким.
+                                </label>
+                            </div>
+
+                            <div class="quiz-question">
+                                <p><strong>3. Почему в опыте с «лавовой лампой» масло и вода не смешиваются?</strong></p>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="a">
+                                        Потому что у них разная плотность и молекулы по‑разному «любят» воду.
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="b">
+                                        Потому что масло всегда твёрдое.
+                                </label>
+                                <label class="quiz-option">
+                                    <input type="radio" name="q3" value="c">
+                                        Потому что вода испаряется быстрее масла.
+                                </label>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-small" onclick="checkQuiz()">
+                                Проверить ответы
+                            </button>
+                        </form>
+                        <div id="quiz-result" class="quiz-result"></div>
+                    </div>
+                </article>
+
+                <!-- Заметки -->
+                <article class="card note-card">
+                    <div class="card-header">
+                        <div class="card-title">Мои научные заметки</div>
+                        <span class="badge badge-soft">Твои идеи</span>
+                    </div>
+                    <div class="card-body">
+                        <p style="font-size:13px; color:#374151;">
+                            Запиши сюда факты, которые понравились, свои вопросы или идеи для новых опытов.
+                            Если открывать сайт с этого же устройства и браузера, заметки можно сохранять локально.
+                        </p>
+                        <textarea id="notes" placeholder="Например: хочу подробнее узнать о микоризе и «грибном интернете» у деревьев..."></textarea>
+                        <div class="note-footer">
+                            <span id="note-status">Заметки пока не сохранены.</span>
+                            <button type="button" class="btn btn-ghost btn-small" onclick="saveNotes()">
+                                Сохранить заметки
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПЛАН ИЗУЧЕНИЯ -->
+    <section id="plan">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Пример недельного плана изучения науки</h2>
+                <p class="section-subtitle">
+                    Можно выбрать один раздел на каждый день недели: немного фактов, один опыт и короткое обсуждение.
+                </p>
+            </div>
+
+            <div class="fact-layout">
+                <article class="card">
+                    <div class="card-header">
+                        <div class="card-title">План на неделю</div>
+                        <span class="badge">Структура</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">Понедельник — космос</div>
+                                <div class="timeline-desc">
+                                    Прочитайте 2–3 факта о космосе. Нарисуйте свою планету
+                                    и придумайте, как там идёт день и год.
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Вторник — человек</div>
+                                <div class="timeline-desc">
+                                    Обсудите факты про мозг и сердце. Попробуйте померить пульс
+                                    до и после лёгкой зарядки.
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Среда — природа</div>
+                                <div class="timeline-desc">
+                                    Изучите 2–3 факта о животных и растениях. Нарисуйте
+                                    «сеть жизни» — кто с кем связан в природе.
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Четверг — технологии</div>
+                                <div class="timeline-desc">
+                                    Поговорите о том, какие технологии вы используете каждый день.
+                                    Попробуйте представить школьный день через 50 лет.
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Пятница — физика и математика</div>
+                                <div class="timeline-desc">
+                                    Выберите 1–2 факта о радуге, бесконечности или воде.
+                                    Попробуйте найти примеры этих явлений вокруг.
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Суббота — день опытов</div>
+                                <div class="timeline-desc">
+                                    Сделайте 1–2 безопасных опыта из раздела выше.
+                                    Обязательно запишите наблюдения в блокнот или в заметках на этом сайте.
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">Воскресенье — повторение</div>
+                                <div class="timeline-desc">
+                                    Пройдите викторину ещё раз, придумайте свои вопросы
+                                    и составьте список того, что хотите изучить на следующей неделе.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="side-panel">
+                    <article class="card">
+                        <div class="card-header">
+                            <div class="card-title">Советы по безопасности для опытов</div>
+                            <span class="badge badge-warn">Важно</span>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-compact">
+                                <li><strong>Всегда проводи опыты со взрослым,</strong> особенно если
+                                    используется нагрев, уксус или шипучие таблетки.</li>
+                                <li><strong>Не пробуй реактивы на вкус,</strong> даже если это
+                                    «кухонные» материалы.</li>
+                                <li><strong>Защищай глаза и руки,</strong> если есть риск брызг
+                                    (можно использовать очки и перчатки по согласованию со взрослыми).</li>
+                                <li><strong>Убирай после опыта,</strong> промывай посуду и вытирай стол.</li>
+                                <li><strong>Не проводи опыты рядом с огнём,</strong> розетками и
+                                    техникой, которая может пострадать.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <div class="card-title">Идеи для продолжения</div>
+                            <span class="badge badge-soft">Что дальше?</span>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-compact">
+                                <li>Завести <strong>«научный дневник»</strong> и каждый день
+                                    записывать по одному факту или наблюдению.</li>
+                                <li>Сделать <strong>мини‑выставку</strong> дома: рисунки, фото
+                                    опытов, короткие подписи с объяснениями.</li>
+                                <li>Найти <strong>надёжные научные каналы</strong> и сайты
+                                    и вместе смотреть по 1–2 ролика в неделю.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div>© <span id="year"></span> «Ночь науки». Страница‑пример для изучения науки.</div>
+            <div class="footer-links">
+                <a href="#facts">Факты</a>
+                <a href="#experiments">Опыты</a>
+                <a href="#quiz">Викторина</a>
+                <a href="#plan">План недели</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Установка текущего года в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Загрузка заметок из localStorage
+    (function loadNotes() {
+        try {
+            const saved = localStorage.getItem('science_notes');
+            const notesEl = document.getElementById('notes');
+            const statusEl = document.getElementById('note-status');
+            if (saved && notesEl && statusEl) {
+                notesEl.value = saved;
+                statusEl.textContent = 'Заметки загружены с этого устройства.';
+            }
+        } catch (e) {
+            // localStorage может быть недоступен в некоторых режимах
+        }
+    })();
+
+    function saveNotes() {
+        const notesEl = document.getElementById('notes');
+        const statusEl = document.getElementById('note-status');
+        if (!notesEl || !statusEl) return;
+
+        try {
+            localStorage.setItem('science_notes', notesEl.value);
+            statusEl.textContent = 'Заметки сохранены в этом браузере.';
+        } catch (e) {
+            statusEl.textContent = 'Не удалось сохранить заметки (ограничения браузера).';
+        }
+    }
+
+    // Проверка викторины
+    function checkQuiz() {
+        const correct = {
+            q1: 'b',
+            q2: 'a',
+            q3: 'a'
+        };
+
+        let score = 0;
+        let total = 0;
+
+        for (const key in correct) {
+            const answer = document.querySelector('input[name="' + key + '"]:checked');
+            if (!answer) continue;
+            total++;
+            if (answer.value === correct[key]) score++;
+        }
+
+        const resultEl = document.getElementById('quiz-result');
+        if (!resultEl) return;
+
+        if (total === 0) {
+            resultEl.textContent = 'Выберите хотя бы один ответ.';
+            return;
+        }
+
+        const messageParts = [];
+        messageParts.push('Правильных ответов: ' + score + ' из 3.');
+
+        if (score === 3) {
+            messageParts.push('Отлично! Ты внимательно читал(а) факты.');
+        } else if (score === 2) {
+            messageParts.push('Очень хорошо! Можно перечитать факты и попробовать ещё раз.');
+        } else {
+            messageParts.push('Ничего страшного. Наука — это тренировка. Перечитай разделы и повтори тест.');
+        }
+
+        resultEl.textContent = messageParts.join(' ');
+    }
+</script>
+
+</body>
+</html>
